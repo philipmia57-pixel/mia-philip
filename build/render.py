@@ -24,7 +24,7 @@ import imageio_ffmpeg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLD = os.path.join(ROOT, "build")
 SHOTS = os.path.join(ROOT, "shots")
-OUT = os.path.join(ROOT, "out")
+OUT = os.path.join(ROOT, "reel")
 FONTS = os.path.join(ROOT, "assets", "fonts")
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 

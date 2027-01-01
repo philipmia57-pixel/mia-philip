@@ -4,3 +4,6 @@ build/audio_mix.wav
 build/still_*.png
 build/qa_*.png
 __pycache__/
+
+# generated preview duplicates
+out/

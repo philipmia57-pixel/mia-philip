@@ -4,7 +4,7 @@ A premium vertical comedy short starring two anthropomorphic Persian tomatoes
 who brag about how dating a koobideh kebab upgraded their social status — and
 their price per kilo.
 
-**Final file:** `out/tomato_kebab_reel.mp4`
+**Final file:** `reel/tomato_kebab_reel.mp4`
 1080×1920 (9:16) · 30 fps · H.264 High · AAC 192 kb/s stereo · ~36 s · Persian (fa-IR) dialogue
 
 ---
@@ -13,9 +13,9 @@ their price per kilo.
 
 | Asset | Path | Notes |
 |---|---|---|
-| Final reel | `out/tomato_kebab_reel.mp4` | Full HD vertical, Instagram-Reels ready |
-| Persian subtitles | `out/tomato_kebab_reel.fa.srt` | Optional upload file, 11 cues |
-| Poster / thumbnail | `out/poster.jpg` | 1080×1920 frame grab |
+| Final reel | `reel/tomato_kebab_reel.mp4` | Full HD vertical, Instagram-Reels ready |
+| Persian subtitles | `reel/tomato_kebab_reel.fa.srt` | Optional upload file, 11 cues |
+| Poster / thumbnail | `reel/poster.jpg` | 1080×1920 frame grab |
 | 3D keyframes | `shots/*.png` | 6 rendered stills (A/B/C camera angles) |
 | Voice-over | `audio/*.mp3` + `build/speed/*.wav` | 2 Persian voices (TOM / POM) + laughter |
 | Audio mix | `build/audio_mix.wav` | Dialogue + ambience + accents, 48 kHz |
@@ -71,7 +71,7 @@ over the grill, filmic grade, vignette and fine grain.
 pip install imageio-ffmpeg pillow numpy arabic-reshaper python-bidi
 python3 build/audio_build.py      # mix + timeline.json
 python3 build/make_srt.py         # Persian subtitles
-python3 build/render.py           # 1090 frames -> out/tomato_kebab_reel.mp4
+python3 build/render.py           # 1090 frames -> reel/tomato_kebab_reel.mp4
 python3 build/render.py --still 4 9 25   # quick frame QA
 ```
 

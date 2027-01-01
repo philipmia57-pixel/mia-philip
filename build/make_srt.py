@@ -28,7 +28,7 @@ lines = []
 for i, c in enumerate(caps, 1):
     lines += [str(i), "%s --> %s" % (tc(c["t0"]), tc(c["t1"])), c["text"], ""]
 
-out = os.path.join(ROOT, "out", "tomato_kebab_reel.fa.srt")
+out = os.path.join(ROOT, "reel", "tomato_kebab_reel.fa.srt")
 with open(out, "w", encoding="utf-8-sig") as f:
     f.write("\n".join(lines))
 print("wrote", out, "(%d cues)" % len(caps))
