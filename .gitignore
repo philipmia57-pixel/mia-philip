@@ -7,3 +7,6 @@ __pycache__/
 
 # generated preview duplicates
 out/
+
+# AI-generated takes are uploaded by the user, not committed
+clips/*.mp4

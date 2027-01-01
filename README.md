@@ -77,6 +77,32 @@ python3 build/render.py --still 4 9 25   # quick frame QA
 
 Fonts (SIL OFL): `assets/fonts/Vazirmatn-{Bold,Black,Medium}.ttf`.
 
+## Upgrade path: real image-to-video (VidoGrid / Veo / Kling / Runway)
+
+The keyframes in `shots/` are built to be used as **first frames** in an
+image-to-video model. VidoGrid's free plan (Veo 3.1 Fast/Lite, 9:16, 1080p) is
+enough to shoot all nine segments.
+
+1. Open `prompts/vidogrid_prompts.md` — one copy-paste prompt per shot, with a
+   table of the exact frame, required duration and output filename.
+2. Generate in Image-to-video mode, 9:16, 1080p, **audio off** (the Persian VO is
+   already mixed), download into `clips/clip01.mp4 … clip09.mp4`.
+3. Run `python3 build/ingest_clips.py`.
+
+That script trims / gently retimes each take onto the exact shot durations in
+`build/timeline.json`, mutes the model audio, and re-composites the finished
+Persian dialogue, ambience, burned-in Persian captions, dissolves, smoke, grade,
+vignette, grain and fades. Output: `reel/tomato_kebab_reel_ai_video.mp4`.
+
+Slots without a clip automatically fall back to the 3D keyframe, so a partial
+set of takes still renders.
+
+`build/ingest_clips.py --probe` lists which slots have clips;
+`--test 6 9` renders only 6 s–9 s for a fast look.
+
+> Note: the sandbox has no outbound network access to vidogrid.ai, so the
+> generations have to be triggered in the browser; everything else is automated.
+
 ## Honest technical note
 
 This is a **cinematic 3D animatic**, not a real-time rigged 3D production.

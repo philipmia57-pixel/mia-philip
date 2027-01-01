@@ -351,6 +351,16 @@ def finish(fr, t, smoke_amt=1.0):
     oy = int((t * 53) % 71)
     g = ImageChops.offset(g, ox, oy)
     fr = ImageChops.add(fr, g, 1.0, -128)
+
+    # global fade in / fade out to black
+    fi, fo = 0.35, 0.90
+    k = 1.0
+    if t < fi:
+        k = min(k, t / fi)
+    if t > TOTAL - fo:
+        k = min(k, max(0.0, (TOTAL - t) / fo))
+    if k < 0.999:
+        fr = ImageEnhance.Brightness(fr).enhance(max(0.0, k))
     return fr
 
 
